@@ -1,3 +1,5 @@
+LIMITE = 5
+
 arquivo = open("exemplo_auth.log", "r", encoding="utf-8")
 
 falhas = 0
@@ -20,6 +22,9 @@ arquivo.close()
 print("Tentativas de login com falha:", falhas)
 print("Logins com sucesso:", sucessos)
 print()
-print("Falhas por IP:")
-for ip, total in falhas_por_ip.items():
-    print(ip, "->", total)
+print("Falhas por IP (do maior para o menor):")
+for ip, total in sorted(falhas_por_ip.items(), key=lambda item: item[1], reverse=True):
+    if total >= LIMITE:
+        print(ip, "->", total, "SUSPEITO")
+    else:
+        print(ip, "->", total)
